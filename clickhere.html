@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Here - Enigma Forums</title>
+  <style>
+    body {
+      background-color: black;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      text-align: center;
+      padding-top: 50px;
+    }
+    h1 {
+      font-size: 40px;
+      color: yellow;
+      text-shadow: 2px 2px 8px red;
+      margin-bottom: 30px;
+    }
+    input[type="checkbox"] {
+      transform: scale(1.5);
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    #revealed-image {
+      margin-top: 30px;
+      display: none; /* Hidden initially */
+      max-width: 300px;
+      border: 3px solid red;
+      filter: grayscale(80%) blur(2px);
+    }
+  </style>
+</head>
+<body>
+  <h1>Click Here</h1>
+
+  <label>
+    <input type="checkbox" id="confirm-box"> I confirm my attendance
+  </label>
+
+  <!-- Image will appear here -->
+  <div>
+    <img id="revealed-image" src="The_Courage_Of_Our_Convictions.jpg.png">
+  </div>
+
+  <script>
+    const checkbox = document.getElementById('confirm-box');
+    const image = document.getElementById('revealed-image');
+
+    checkbox.addEventListener('change', () => {
+      if (checkbox.checked) {
+        image.style.display = 'block'; // Show image
+      } else {
+        image.style.display = 'none'; // Hide image if unchecked
+      }
+    });
+  </script>
+</body>
+</html>
